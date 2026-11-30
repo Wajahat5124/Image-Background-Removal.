@@ -1,0 +1,138 @@
+<div class="ibr-breakout"><div class="ibr">
+  <!-- HERO + TOOL -->
+  <section class="ibr-hero">
+    <div class="ibr-wrap">
+      <h1>Remove Image Backgrounds<br><span class="ibr-accent">Free. Fast. 100% Private.</span></h1>
+      <p class="ibr-sub">Drop a photo and the background disappears — right here in your browser. Your image is <strong>never uploaded</strong> to any server, so there is nothing for anyone to store, see, or leak.</p>
+      <div class="ibr-badges">
+        <span class="ibr-badge">No sign-up</span>
+        <span class="ibr-badge">No watermark</span>
+        <span class="ibr-badge">Full resolution PNG</span>
+        <span class="ibr-badge">10 free images a day</span>
+        <span class="ibr-badge">Images never leave your device</span>
+      </div>
+
+
+      <figure class="ibr-demo">
+        <div class="ibr-compare">
+          <img src="__EX_DOG_BEFORE__" alt="Before — original photo">
+          <div class="ibr-top ibr-checker"><img src="__EX_DOG_AFTER__" alt="After — background removed automatically"></div>
+        </div>
+        <figcaption>Live demo — this cut-out was made by this page's own AI</figcaption>
+      </figure>
+      <div class="ibr-tool" id="ibrTool">
+        <div class="ibr-drop" id="ibrDrop" role="button" tabindex="0" aria-label="Upload images">
+          <div style="font-size:40px;line-height:1">🖼️</div>
+          <div class="ibr-big">Drag &amp; drop your images here</div>
+          <div class="ibr-small">or click to browse — you can also paste (Ctrl+V). JPG, PNG or WebP, up to 12 MB each.</div>
+          <div style="margin-top:16px"><button type="button" class="ibr-btn" id="ibrBrowse">Choose Images</button></div>
+        </div>
+        <input type="file" id="ibrFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="ibr-row" style="margin-top:16px">
+          <label for="ibrModel" style="font-weight:600;font-size:15px">Quality:</label>
+          <select class="ibr-select" id="ibrModel">
+            <option value="isnet_fp16" selected>Best quality (recommended)</option>
+            <option value="isnet_quint8">Fast mode (smaller download)</option>
+          </select>
+          <button type="button" class="ibr-btn ibr-btn-ghost" id="ibrClear" disabled>Remove all &amp; clear memory</button>
+          <span class="ibr-counter" id="ibrCounter"></span>
+        </div>
+        <div class="ibr-err" id="ibrErr"></div>
+        <div class="ibr-prog" id="ibrProg">
+          <div class="ibr-bar"><div class="ibr-fill" id="ibrFill"></div></div>
+          <div class="ibr-ptext" id="ibrPText"></div>
+        </div>
+        <div class="ibr-items" id="ibrItems"></div>
+        <p class="ibr-note">First image on a new device downloads the AI model once (about 80 MB for Best quality, 40 MB for Fast) — after that it is cached and removals are quick. Everything happens on your device: closing this tab deletes every image from memory, instantly and completely. <span style='opacity:.65'>(tool build 1.3.3)</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="ibr-wrap"><div class="ibr-ad ibr-ad-leader" data-ad-slot="below-tool"><span class="ibr-ad-tag">Advertisement</span><em>Ad space · Google AdSense</em></div></div>
+
+  <!-- TRUST STATS -->
+  <section class="ibr-stats"><div class="ibr-wrap ibr-stats-in">
+    <div><strong>100%</strong><span>private — zero uploads</span></div>
+    <div><strong>Full-res</strong><span>PNG downloads, no watermark</span></div>
+    <div><strong>10 / day</strong><span>free, no account needed</span></div>
+    <div><strong>$0</strong><span>runs on the visitor's device</span></div>
+  </div></section>
+
+  <!-- HOW IT WORKS -->
+  <section class="ibr-sec">
+    <div class="ibr-wrap">
+      <h2>How it works</h2>
+      <p class="ibr-lead">Three steps, no accounts, no uploads, no waiting in a queue behind other people's photos.</p>
+      <div class="ibr-steps">
+        <div class="ibr-step"><div class="ibr-num">1</div><h3>Add a photo</h3><p>Drag it in, browse, or paste it. People, pets, products, cars — anything with a clear subject works best.</p></div>
+        <div class="ibr-step"><div class="ibr-num">2</div><h3>AI cuts it out — on your device</h3><p>An AI model that lives in your browser finds the subject and removes the background right on your device. The photo itself never travels anywhere.</p></div>
+        <div class="ibr-step"><div class="ibr-num">3</div><h3>Download, full size</h3><p>Get a transparent PNG at the original resolution — or put it on white, black, or any colour you pick. No watermark, ever.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section class="ibr-sec" style="background:#f8fafc">
+    <div class="ibr-wrap">
+      <h2>Real results from this exact tool</h2>
+      <p class="ibr-lead">These cut-outs were made by the same AI engine that runs on this page — drag the slider on the tool's results to compare your own before &amp; after.</p>
+      <div class="ibr-ex">
+        <figure><div class="ibr-compare"><img src="__EX_PERSON_BEFORE__" alt="Original portrait photo"><div class="ibr-top ibr-checker"><img src="__EX_PERSON_AFTER__" alt="Portrait with background removed"></div></div><figcaption>People &amp; portraits</figcaption></figure>
+        <figure><div class="ibr-compare"><img src="__EX_DOG_BEFORE__" alt="Original dog photo"><div class="ibr-top ibr-checker"><img src="__EX_DOG_AFTER__" alt="Dog with background removed, fur edges kept"></div></div><figcaption>Pets — fur and all</figcaption></figure>
+        <figure><div class="ibr-compare"><img src="__EX_PRODUCT_BEFORE__" alt="Original product photo"><div class="ibr-top ibr-checker"><img src="__EX_PRODUCT_AFTER__" alt="Product with background removed"></div></div><figcaption>Products for your store</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="ibr-wrap"><div class="ibr-ad ibr-ad-rect" data-ad-slot="mid-content"><span class="ibr-ad-tag">Advertisement</span><em>Ad space · Google AdSense</em></div></div>
+
+  <!-- FEATURES -->
+  <section class="ibr-sec">
+    <div class="ibr-wrap">
+      <h2>Why people switch to this tool</h2>
+      <p class="ibr-lead">Most background removers upload your photo to their server and give free users a tiny, watermarked preview. This one was built the other way round.</p>
+      <div class="ibr-feats">
+        <div class="ibr-feat"><h3>🔒 Private by design</h3><p>Your image is processed on your own device and never uploaded. We could not look at your photos even if we wanted to — we never receive them.</p></div>
+        <div class="ibr-feat"><h3>🖼️ Full resolution, no watermark</h3><p>Download the result at the same size you uploaded. No 0.25-megapixel "preview" tricks, no logo stamped on your picture.</p></div>
+        <div class="ibr-feat"><h3>🎁 10 free images every day</h3><p>Ten removals a day, every day, free — with a clear counter so you always know where you stand. No card, no account.</p></div>
+        <div class="ibr-feat"><h3>⚡ Fast after the first run</h3><p>The AI model downloads once and is cached by your browser. After that, most photos are done in a few seconds — and it even works offline.</p></div>
+        <div class="ibr-feat"><h3>🎨 Any background you want</h3><p>Keep it transparent, or download on white, black, or a colour of your choice — ready for marketplaces, profiles, and designs.</p></div>
+        <div class="ibr-feat"><h3>📱 Works on your phone</h3><p>No app to install. The same tool runs in your phone's browser, with the same privacy: nothing is uploaded from your phone either.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="ibr-sec" style="background:#f8fafc">
+    <div class="ibr-wrap">
+      <h2>Questions, answered honestly</h2>
+      <p class="ibr-lead">Including the two everyone asks: where do my photos go, and how are they deleted?</p>
+      <div class="ibr-faq">
+        <details><summary>Where does my photo go? Do you store it?</summary><p>Nowhere, and no. The AI runs inside your browser, on your device. Your photo is never sent to our server or anyone else's, so there is no copy for us to store. When you close the tab, click "Remove all &amp; clear memory", or download and move on, the image is gone from memory — that is the entire deletion process, and it is instant because nothing was ever saved anywhere.</p></details>
+        <details><summary>What are the limits?</summary><p>Each file can be up to 12 MB, in JPG, PNG, or WebP, and you can remove backgrounds from 10 images a day for free. The counter at the top of the tool shows how many you have left, and it resets at midnight your time.</p></details>
+        <details><summary>Why did the first image take longer?</summary><p>On your first visit, your browser downloads the AI model once (about 80 MB on Best quality, 40 MB on Fast mode) and caches it. Every image after that — and every future visit — skips the download and finishes in seconds.</p></details>
+        <details><summary>Is the download really full resolution?</summary><p>Yes. If you upload a 4000 × 3000 photo, you download a 4000 × 3000 transparent PNG. Very large photos (over about 25 megapixels) are resized with a notice, so phones do not run out of memory.</p></details>
+        <details><summary>What photos work best?</summary><p>A clear subject with a visible edge against its background — people, pets, products, cars, furniture. Very fine, wispy hair against a busy background is the hardest case for any AI tool; Fast mode trades a little edge quality for speed, Best quality is the one to use for hair and fur.</p></details>
+        <details><summary>Do I need an account or a card?</summary><p>No. No sign-up, no email, no payment details. The tool is free because it runs on your device instead of on expensive servers — that is also why it can be private.</p></details>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="ibr-wrap"><div class="ibr-ad ibr-ad-leader" data-ad-slot="above-footer"><span class="ibr-ad-tag">Advertisement</span><em>Ad space · Google AdSense</em></div></div>
+
+  <!-- CTA -->
+  <section class="ibr-sec" style="padding-top:0">
+    <div class="ibr-wrap">
+      <div class="ibr-cta">
+        <h2>Try it on your hardest photo</h2>
+        <p>Fur, hair, glass, busy backgrounds — throw the difficult one at it. It costs nothing and your photo never leaves your device.</p>
+        <button type="button" class="ibr-btn" onclick="document.getElementById('ibrTool').scrollIntoView({behavior:'smooth'})">Remove a Background Now</button>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<div class="ibr-anchor" data-ad-slot="sticky-anchor"><span class="ibr-ad-tag">Advertisement</span><em>Ad space · Google AdSense</em><button type="button" class="ibr-anchor-x" aria-label="Close ad space" onclick="this.parentElement.style.display='none'">×</button></div>

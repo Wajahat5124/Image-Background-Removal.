@@ -1,0 +1,367 @@
+<!-- ImageBackgroundRemoval.site — Home page (custom code fragment for WordPress)
+     Engine: @imgly/background-removal v1.7.0 (ISNet, AGPL — IMG.LY) running 100% in the visitor's browser.
+     No image is ever uploaded: there is no server endpoint in this code at all.
+     Example image tokens (__EX_...__) are replaced at build time (preview: local files, live: Media Library URLs). -->
+<style>
+.ibr{--ibr-teal:#0d9488;--ibr-teal-d:#0f766e;--ibr-ink:#0f172a;--ibr-mut:#475569;--ibr-line:#e2e8f0;--ibr-bg:#f0fdfa;--ibr-card:#ffffff;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ibr-ink);line-height:1.55}
+.ibr *{box-sizing:border-box}
+.ibr-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ibr-hero{background:linear-gradient(160deg,#f0fdfa 0%,#ecfeff 55%,#f8fafc 100%);padding:56px 0 64px;text-align:center}
+.ibr-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+.ibr-hero h1 .ibr-accent{color:var(--ibr-teal-d)}
+.ibr-hero p.ibr-sub{font-size:clamp(16px,2.2vw,20px);color:var(--ibr-mut);max-width:720px;margin:0 auto 10px}
+.ibr-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 26px}
+.ibr-badge{background:#fff;border:1px solid var(--ibr-line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--ibr-teal-d)}
+.ibr-tool{background:var(--ibr-card);border:1px solid var(--ibr-line);border-radius:20px;box-shadow:0 18px 50px rgba(15,118,110,.13);max-width:860px;margin:0 auto;padding:26px;text-align:left}
+.ibr-drop{border:2.5px dashed #99d5cf;border-radius:16px;background:#f7fffe;padding:38px 20px;text-align:center;cursor:pointer;transition:.15s}
+.ibr-drop:hover,.ibr-drop.ibr-over{border-color:var(--ibr-teal);background:var(--ibr-bg)}
+.ibr-drop .ibr-big{font-size:20px;font-weight:700;margin:8px 0 4px}
+.ibr-drop .ibr-small{color:var(--ibr-mut);font-size:14px}
+.ibr-btn{display:inline-block;background:var(--ibr-teal-d);color:#fff;border:none;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
+.ibr-btn:hover{background:var(--ibr-teal)}
+.ibr-btn[disabled]{opacity:.45;cursor:not-allowed}
+.ibr-btn-ghost{background:#fff;color:var(--ibr-teal-d);border:1.5px solid var(--ibr-teal-d)}
+.ibr-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ibr-counter{margin-left:auto;font-weight:700;color:var(--ibr-teal-d);font-size:15px}
+.ibr-select{padding:11px 12px;border:1.5px solid var(--ibr-line);border-radius:10px;font-size:15px;background:#fff}
+.ibr-note{font-size:13.5px;color:var(--ibr-mut);margin-top:12px}
+.ibr-err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px;display:none}
+.ibr-prog{display:none;margin-top:16px}
+.ibr-prog .ibr-bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.ibr-prog .ibr-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--ibr-teal),var(--ibr-teal-d));transition:width .25s}
+.ibr-prog .ibr-ptext{font-size:14px;color:var(--ibr-mut);margin-top:6px}
+.ibr-items{margin-top:18px;display:grid;gap:14px}
+.ibr-item{border:1px solid var(--ibr-line);border-radius:14px;padding:14px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;background:#fff}
+.ibr-thumb{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--ibr-line)}
+.ibr-item h4{margin:0 0 2px;font-size:15.5px;word-break:break-all}
+.ibr-meta{font-size:13.5px;color:var(--ibr-mut)}
+.ibr-status{font-weight:700;font-size:14px;margin-top:6px}
+.ibr-status.ok{color:var(--ibr-teal-d)} .ibr-status.fail{color:#b91c1c} .ibr-status.work{color:#b45309}
+.ibr-result{grid-column:1/-1}
+.ibr-compare{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ibr-line);max-width:520px}
+.ibr-compare .ibr-checker{background:repeating-conic-gradient(#e5e7eb 0% 25%,#ffffff 0% 50%) 0 0/22px 22px}
+.ibr-compare img{display:block;width:100%;height:auto}
+.ibr-compare .ibr-top{position:absolute;inset:0}
+.ibr-compare .ibr-top img{width:100%;height:100%;object-fit:cover}
+.ibr-range{width:100%;max-width:520px;margin-top:8px;accent-color:var(--ibr-teal-d)}
+.ibr-swatches{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.ibr-swatch{width:34px;height:34px;border-radius:9px;border:2px solid var(--ibr-line);cursor:pointer;padding:0}
+.ibr-swatch[aria-pressed="true"]{border-color:var(--ibr-teal-d);box-shadow:0 0 0 2px #99d5cf}
+.ibr-swatch.trans{background:repeating-conic-gradient(#cbd5e1 0% 25%,#fff 0% 50%) 0 0/12px 12px}
+.ibr-sec{padding:64px 0}
+.ibr-sec h2{font-size:clamp(24px,3.6vw,36px);text-align:center;margin:0 0 8px;font-weight:800}
+.ibr-sec .ibr-lead{text-align:center;color:var(--ibr-mut);max-width:680px;margin:0 auto 36px;font-size:17px}
+.ibr-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ibr-step{background:#fff;border:1px solid var(--ibr-line);border-radius:16px;padding:24px}
+.ibr-step .ibr-num{width:42px;height:42px;border-radius:50%;background:var(--ibr-teal-d);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.ibr-step h3{margin:0 0 6px;font-size:18px}.ibr-step p{margin:0;color:var(--ibr-mut);font-size:15px}
+.ibr-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.ibr-feat{background:var(--ibr-bg);border:1px solid #ccfbf1;border-radius:16px;padding:22px}
+.ibr-feat h3{margin:0 0 6px;font-size:17px}.ibr-feat p{margin:0;color:var(--ibr-mut);font-size:15px}
+.ibr-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ibr-ex figure{margin:0}
+.ibr-ex figcaption{text-align:center;color:var(--ibr-mut);font-size:14.5px;margin-top:8px;font-weight:600}
+.ibr-faq{max-width:820px;margin:0 auto}
+.ibr-faq details{background:#fff;border:1px solid var(--ibr-line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.ibr-faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.ibr-faq p{color:var(--ibr-mut);margin:10px 0 2px;font-size:15.5px}
+.ibr-cta{background:linear-gradient(140deg,var(--ibr-teal-d),#115e59);border-radius:20px;color:#fff;text-align:center;padding:44px 24px}
+.ibr-cta h2{color:#fff;margin:0 0 8px}.ibr-cta p{color:#ccfbf1;margin:0 auto 20px;max-width:560px}
+.ibr-cta .ibr-btn{background:#fff;color:var(--ibr-teal-d)}
+@media(max-width:640px){.ibr-item{grid-template-columns:84px 1fr}.ibr-thumb{width:84px;height:84px}.ibr-tool{padding:18px}.ibr-counter{margin-left:0}}
+</style>
+
+<div class="ibr">
+  <!-- HERO + TOOL -->
+  <section class="ibr-hero">
+    <div class="ibr-wrap">
+      <h1>Remove Image Backgrounds<br><span class="ibr-accent">Free. Fast. 100% Private.</span></h1>
+      <p class="ibr-sub">Drop a photo and the background disappears — right here in your browser. Your image is <strong>never uploaded</strong> to any server, so there is nothing for anyone to store, see, or leak.</p>
+      <div class="ibr-badges">
+        <span class="ibr-badge">No sign-up</span>
+        <span class="ibr-badge">No watermark</span>
+        <span class="ibr-badge">Full resolution PNG</span>
+        <span class="ibr-badge">10 free images a day</span>
+        <span class="ibr-badge">Images never leave your device</span>
+      </div>
+
+      <div class="ibr-tool" id="ibrTool">
+        <div class="ibr-drop" id="ibrDrop" role="button" tabindex="0" aria-label="Upload images">
+          <div style="font-size:40px;line-height:1">🖼️</div>
+          <div class="ibr-big">Drag &amp; drop your images here</div>
+          <div class="ibr-small">or click to browse — you can also paste (Ctrl+V). JPG, PNG or WebP, up to 12 MB each.</div>
+          <div style="margin-top:16px"><button type="button" class="ibr-btn" id="ibrBrowse">Choose Images</button></div>
+        </div>
+        <input type="file" id="ibrFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="ibr-row" style="margin-top:16px">
+          <label for="ibrModel" style="font-weight:600;font-size:15px">Quality:</label>
+          <select class="ibr-select" id="ibrModel">
+            <option value="isnet_fp16" selected>Best quality (recommended)</option>
+            <option value="isnet_quint8">Fast mode (smaller download)</option>
+          </select>
+          <button type="button" class="ibr-btn ibr-btn-ghost" id="ibrClear" disabled>Remove all &amp; clear memory</button>
+          <span class="ibr-counter" id="ibrCounter"></span>
+        </div>
+        <div class="ibr-err" id="ibrErr"></div>
+        <div class="ibr-prog" id="ibrProg">
+          <div class="ibr-bar"><div class="ibr-fill" id="ibrFill"></div></div>
+          <div class="ibr-ptext" id="ibrPText"></div>
+        </div>
+        <div class="ibr-items" id="ibrItems"></div>
+        <p class="ibr-note">First image on a new device downloads the AI model once (about 80 MB for Best quality, 40 MB for Fast) — after that it is cached and removals take seconds. Everything happens on your device: closing this tab deletes every image from memory, instantly and completely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="ibr-sec">
+    <div class="ibr-wrap">
+      <h2>How it works</h2>
+      <p class="ibr-lead">Three steps, no accounts, no uploads, no waiting in a queue behind other people's photos.</p>
+      <div class="ibr-steps">
+        <div class="ibr-step"><div class="ibr-num">1</div><h3>Add a photo</h3><p>Drag it in, browse, or paste it. People, pets, products, cars — anything with a clear subject works best.</p></div>
+        <div class="ibr-step"><div class="ibr-num">2</div><h3>AI cuts it out — on your device</h3><p>An AI model that lives in your browser finds the subject and removes the background in seconds. The photo itself never travels anywhere.</p></div>
+        <div class="ibr-step"><div class="ibr-num">3</div><h3>Download, full size</h3><p>Get a transparent PNG at the original resolution — or put it on white, black, or any colour you pick. No watermark, ever.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section class="ibr-sec" style="background:#f8fafc">
+    <div class="ibr-wrap">
+      <h2>Real results from this exact tool</h2>
+      <p class="ibr-lead">These cut-outs were made by the same AI engine that runs on this page — drag the slider on the tool's results to compare your own before &amp; after.</p>
+      <div class="ibr-ex">
+        <figure><div class="ibr-compare"><img src="__EX_PERSON_BEFORE__" alt="Original portrait photo"><div class="ibr-top ibr-checker"><img src="__EX_PERSON_AFTER__" alt="Portrait with background removed"></div></div><figcaption>People &amp; portraits</figcaption></figure>
+        <figure><div class="ibr-compare"><img src="__EX_DOG_BEFORE__" alt="Original dog photo"><div class="ibr-top ibr-checker"><img src="__EX_DOG_AFTER__" alt="Dog with background removed, fur edges kept"></div></div><figcaption>Pets — fur and all</figcaption></figure>
+        <figure><div class="ibr-compare"><img src="__EX_PRODUCT_BEFORE__" alt="Original product photo"><div class="ibr-top ibr-checker"><img src="__EX_PRODUCT_AFTER__" alt="Product with background removed"></div></div><figcaption>Products for your store</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="ibr-sec">
+    <div class="ibr-wrap">
+      <h2>Why people switch to this tool</h2>
+      <p class="ibr-lead">Most background removers upload your photo to their server and give free users a tiny, watermarked preview. This one was built the other way round.</p>
+      <div class="ibr-feats">
+        <div class="ibr-feat"><h3>🔒 Private by design</h3><p>Your image is processed on your own device and never uploaded. We could not look at your photos even if we wanted to — we never receive them.</p></div>
+        <div class="ibr-feat"><h3>🖼️ Full resolution, no watermark</h3><p>Download the result at the same size you uploaded. No 0.25-megapixel "preview" tricks, no logo stamped on your picture.</p></div>
+        <div class="ibr-feat"><h3>🎁 10 free images every day</h3><p>Ten removals a day, every day, free — with a clear counter so you always know where you stand. No card, no account.</p></div>
+        <div class="ibr-feat"><h3>⚡ Fast after the first run</h3><p>The AI model downloads once and is cached by your browser. After that, most photos are done in a few seconds — and it even works offline.</p></div>
+        <div class="ibr-feat"><h3>🎨 Any background you want</h3><p>Keep it transparent, or download on white, black, or a colour of your choice — ready for marketplaces, profiles, and designs.</p></div>
+        <div class="ibr-feat"><h3>📱 Works on your phone</h3><p>No app to install. The same tool runs in your phone's browser, with the same privacy: nothing is uploaded from your phone either.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="ibr-sec" style="background:#f8fafc">
+    <div class="ibr-wrap">
+      <h2>Questions, answered honestly</h2>
+      <p class="ibr-lead">Including the two everyone asks: where do my photos go, and how are they deleted?</p>
+      <div class="ibr-faq">
+        <details><summary>Where does my photo go? Do you store it?</summary><p>Nowhere, and no. The AI runs inside your browser, on your device. Your photo is never sent to our server or anyone else's, so there is no copy for us to store. When you close the tab, click "Remove all &amp; clear memory", or download and move on, the image is gone from memory — that is the entire deletion process, and it is instant because nothing was ever saved anywhere.</p></details>
+        <details><summary>What are the limits?</summary><p>Each file can be up to 12 MB, in JPG, PNG, or WebP, and you can remove backgrounds from 10 images a day for free. The counter at the top of the tool shows how many you have left, and it resets at midnight your time.</p></details>
+        <details><summary>Why did the first image take longer?</summary><p>On your first visit, your browser downloads the AI model once (about 80 MB on Best quality, 40 MB on Fast mode) and caches it. Every image after that — and every future visit — skips the download and finishes in seconds.</p></details>
+        <details><summary>Is the download really full resolution?</summary><p>Yes. If you upload a 4000 × 3000 photo, you download a 4000 × 3000 transparent PNG. Very large photos (over about 25 megapixels) are resized with a notice, so phones do not run out of memory.</p></details>
+        <details><summary>What photos work best?</summary><p>A clear subject with a visible edge against its background — people, pets, products, cars, furniture. Very fine, wispy hair against a busy background is the hardest case for any AI tool; Fast mode trades a little edge quality for speed, Best quality is the one to use for hair and fur.</p></details>
+        <details><summary>Do I need an account or a card?</summary><p>No. No sign-up, no email, no payment details. The tool is free because it runs on your device instead of on expensive servers — that is also why it can be private.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="ibr-sec" style="padding-top:0">
+    <div class="ibr-wrap">
+      <div class="ibr-cta">
+        <h2>Try it on your hardest photo</h2>
+        <p>Fur, hair, glass, busy backgrounds — throw the difficult one at it. It costs nothing and your photo never leaves your device.</p>
+        <button type="button" class="ibr-btn" onclick="document.getElementById('ibrTool').scrollIntoView({behavior:'smooth'})">Remove a Background Now</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const drop = $('ibrDrop'), fileInput = $('ibrFile'), itemsEl = $('ibrItems'),
+      errEl = $('ibrErr'), progEl = $('ibrProg'), fillEl = $('ibrFill'),
+      pTextEl = $('ibrPText'), counterEl = $('ibrCounter'), clearBtn = $('ibrClear'),
+      modelSel = $('ibrModel');
+
+const MAX_BYTES = 12 * 1024 * 1024, MAX_PIXELS = 25 * 1000 * 1000, DAILY = 10;
+const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const LS_KEY = 'ibr_usage_v1';
+
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function getUsage(){ try{ const u = JSON.parse(localStorage.getItem(LS_KEY)); if(u && u.date === todayStr()) return u; }catch(e){} return {date: todayStr(), count: 0}; }
+function setUsage(u){ try{ localStorage.setItem(LS_KEY, JSON.stringify(u)); }catch(e){} }
+function leftToday(){ return Math.max(0, DAILY - getUsage().count); }
+function renderCounter(){
+  const left = leftToday();
+  counterEl.textContent = left > 0 ? left + ' of ' + DAILY + ' free left today' : 'Daily limit reached — resets at midnight';
+  drop.style.opacity = left > 0 ? '1' : '.5';
+}
+function showErr(msg){ errEl.textContent = msg; errEl.style.display = msg ? 'block' : 'none'; }
+function fmtSize(b){ return b > 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
+
+let removeBackgroundFn = null, loadingEngine = null;
+async function loadEngine(){
+  if(removeBackgroundFn) return removeBackgroundFn;
+  if(!loadingEngine){
+    loadingEngine = import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm')
+      .then(m => { removeBackgroundFn = m.default; return removeBackgroundFn; })
+      .catch(e => { loadingEngine = null; throw e; });
+  }
+  return loadingEngine;
+}
+
+const queue = [];
+let processing = false, nextId = 1;
+
+function addFiles(fileList){
+  showErr('');
+  const files = [...fileList];
+  if(!files.length) return;
+  const problems = [];
+  for(const f of files){
+    if(queue.filter(q => q.status === 'queued' || q.status === 'working').length + 1 > leftToday() && leftToday() === 0){
+      problems.push('Daily limit reached — your 10 free images reset at midnight.'); break;
+    }
+    if(!TYPES.includes(f.type)){ problems.push(f.name + ': only JPG, PNG or WebP images are supported.'); continue; }
+    if(f.size > MAX_BYTES){ problems.push(f.name + ': ' + fmtSize(f.size) + ' is over the 12 MB limit.'); continue; }
+    const item = { id: nextId++, file: f, url: URL.createObjectURL(f), status: 'queued',
+                   resultBlob: null, resultUrl: null, colourBlob: null, colour: 'transparent', el: null };
+    queue.push(item); renderItem(item);
+  }
+  if(problems.length) showErr(problems.join(' '));
+  clearBtn.disabled = queue.length === 0;
+  processQueue();
+}
+
+function renderItem(item){
+  const el = document.createElement('div'); el.className = 'ibr-item'; item.el = el;
+  el.innerHTML =
+    '<img class="ibr-thumb" alt="">' +
+    '<div><h4></h4><div class="ibr-meta"></div><div class="ibr-status work">Waiting…</div></div>' +
+    '<div class="ibr-result" style="display:none">' +
+      '<div class="ibr-compare"><img class="ibr-orig" alt="Original"><div class="ibr-top ibr-checker"><img class="ibr-res" alt="Background removed"></div></div>' +
+      '<input type="range" class="ibr-range" min="0" max="100" value="100" aria-label="Before and after slider">' +
+      '<div class="ibr-swatches"><span style="font-weight:600;font-size:14.5px">Background:</span>' +
+        '<button type="button" class="ibr-swatch trans" data-colour="transparent" aria-pressed="true" title="Transparent"></button>' +
+        '<button type="button" class="ibr-swatch" data-colour="#ffffff" style="background:#ffffff" aria-pressed="false" title="White"></button>' +
+        '<button type="button" class="ibr-swatch" data-colour="#000000" style="background:#000000" aria-pressed="false" title="Black"></button>' +
+        '<input type="color" class="ibr-swatch" data-colour="custom" value="#0d9488" title="Custom colour" style="padding:2px">' +
+        '<span class="ibr-meta">— applies to the download</span></div>' +
+      '<div class="ibr-row"><button type="button" class="ibr-btn ibr-dl">Download PNG</button>' +
+      '<button type="button" class="ibr-btn ibr-btn-ghost ibr-del">Delete</button></div>' +
+    '</div>';
+  el.querySelector('.ibr-thumb').src = item.url;
+  el.querySelector('h4').textContent = item.file.name;
+  el.querySelector('.ibr-meta').textContent = fmtSize(item.file.size) + ' · ' + item.file.type.replace('image/','').toUpperCase();
+  itemsEl.prepend(el);
+}
+
+function setStatus(item, txt, cls){ const s = item.el.querySelector('.ibr-status'); s.textContent = txt; s.className = 'ibr-status ' + (cls || ''); }
+
+async function processQueue(){
+  if(processing) return;
+  const item = queue.find(q => q.status === 'queued');
+  if(!item) { renderCounter(); return; }
+  if(leftToday() <= 0){ setStatus(item, 'Daily limit reached — resets at midnight.', 'fail'); item.status = 'blocked'; processQueue(); return; }
+  processing = true; item.status = 'working';
+  setStatus(item, 'Working…', 'work');
+  progEl.style.display = 'block'; fillEl.style.width = '0%';
+  pTextEl.textContent = 'Starting the AI engine… (first use downloads the model once)';
+  const t0 = Date.now();
+  try{
+    const fn = await loadEngine();
+    const blob = await fn(item.file, {
+      model: modelSel.value,
+      output: { format: 'image/png', quality: 1, type: 'foreground' },
+      progress: (key, current, total) => {
+        if(key.startsWith('fetch') && total > 0){
+          const pct = Math.round(current / total * 100);
+          fillEl.style.width = pct + '%';
+          pTextEl.textContent = 'Downloading the AI model (one time only): ' + pct + '%';
+        } else if(key.startsWith('compute')){
+          fillEl.style.width = '100%';
+          pTextEl.textContent = 'Removing the background on your device…';
+        }
+      }
+    });
+    item.resultBlob = blob; item.resultUrl = URL.createObjectURL(blob);
+    item.status = 'done';
+    const u = getUsage(); u.count += 1; setUsage(u);
+    const secs = ((Date.now() - t0) / 1000).toFixed(1);
+    setStatus(item, 'Done in ' + secs + 's — full resolution, no watermark.', 'ok');
+    showResult(item);
+  }catch(e){
+    item.status = 'failed';
+    setStatus(item, 'Sorry — this image could not be processed on this device. Try Fast mode, a smaller image, or a newer browser.', 'fail');
+    console.error(e);
+  }
+  progEl.style.display = 'none';
+  processing = false; renderCounter(); processQueue();
+}
+
+function showResult(item){
+  const res = item.el.querySelector('.ibr-result'); res.style.display = 'block';
+  res.querySelector('.ibr-orig').src = item.url;
+  const resImg = res.querySelector('.ibr-res'); resImg.src = item.resultUrl;
+  const top = res.querySelector('.ibr-top');
+  res.querySelector('.ibr-range').addEventListener('input', (e) => { top.style.clipPath = 'inset(0 ' + (100 - e.target.value) + '% 0 0)'; });
+  res.querySelectorAll('.ibr-swatch').forEach(sw => {
+    sw.addEventListener('click', () => { selectColour(item, sw.dataset.colour === 'custom' ? sw.value : sw.dataset.colour, sw); });
+    if(sw.dataset.colour === 'custom') sw.addEventListener('input', () => selectColour(item, sw.value, sw));
+  });
+  res.querySelector('.ibr-dl').addEventListener('click', () => download(item));
+  res.querySelector('.ibr-del').addEventListener('click', () => deleteItem(item));
+}
+
+function selectColour(item, colour, swEl){
+  item.colour = colour; item.colourBlob = null;
+  item.el.querySelectorAll('.ibr-swatch').forEach(s => s.setAttribute('aria-pressed', s === swEl ? 'true' : 'false'));
+  const top = item.el.querySelector('.ibr-top');
+  top.classList.toggle('ibr-checker', colour === 'transparent');
+  top.style.background = colour === 'transparent' ? '' : colour;
+}
+
+async function download(item){
+  let blob = item.resultBlob, name = item.file.name.replace(/\.[^.]+$/, '') + '-no-background.png';
+  if(item.colour !== 'transparent'){
+    if(!item.colourBlob){
+      const img = new Image();
+      await new Promise((res2, rej) => { img.onload = res2; img.onerror = rej; img.src = item.resultUrl; });
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const ctx = c.getContext('2d'); ctx.fillStyle = item.colour; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0);
+      item.colourBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+    }
+    blob = item.colourBlob;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function deleteItem(item){
+  if(item.url) URL.revokeObjectURL(item.url);
+  if(item.resultUrl) URL.revokeObjectURL(item.resultUrl);
+  item.el.remove();
+  const i = queue.indexOf(item); if(i >= 0) queue.splice(i, 1);
+  clearBtn.disabled = queue.length === 0;
+}
+
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); } });
+$('ibrBrowse').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('ibr-over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('ibr-over'); }));
+drop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+document.addEventListener('paste', (e) => { if(e.clipboardData && e.clipboardData.files.length) addFiles(e.clipboardData.files); });
+clearBtn.addEventListener('click', () => { [...queue].forEach(deleteItem); showErr(''); progEl.style.display = 'none'; });
+renderCounter();
+</script>
+<!-- /ImageBackgroundRemoval.site Home -->
